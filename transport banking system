@@ -1,0 +1,74 @@
+#include <iostream>
+using namespace std;
+
+// ---------------- Base Class ----------------
+class Transport {
+protected:
+    string source, destination;
+    float fare;
+
+public:
+    Transport(string s, string d, float f) {
+        source = s;
+        destination = d;
+        fare = f;
+    }
+
+    virtual void showDetails() {     // Virtual function
+        cout << "\nSource: " << source;
+        cout << "\nDestination: " << destination;
+        cout << "\nFare: " << fare << endl;
+    }
+
+    float getFare() {
+        return fare;
+    }
+};
+
+// ---------------- Derived Class : Bus ----------------
+class Bus : public Transport {
+    int busNo;
+
+public:
+    Bus(string s, string d, float f, int bno)
+        : Transport(s, d, f) {
+        busNo = bno;
+    }
+
+    void showDetails() override {
+        cout << "\n--- Bus Details ---";
+        cout << "\nBus Number: " << busNo;
+        Transport::showDetails();
+    }
+};
+
+// ---------------- Derived Class : Train ----------------
+class Train : public Transport {
+    int trainNo;
+
+public:
+    Train(string s, string d, float f, int tno)
+        : Transport(s, d, f) {
+        trainNo = tno;
+    }
+
+    void showDetails() override {
+        cout << "\n--- Train Details ---";
+        cout << "\nTrain Number: " << trainNo;
+        Transport::showDetails();
+    }
+};
+
+// ---------------- Template Function to Compare Fares ----------------
+template <class T>
+T compareFare(T f1, T f2) {
+    if (f1 < f2)
+        return f1;
+    else
+        return f2;
+}
+
+// ---------------- Main Function ----------------
+int main() {
+
+    Bus b("Chennai", "Bangalore", 750.0, 1023
